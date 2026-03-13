@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title>Attendence Calculator</title>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Advance Attendance Calculator</h2>
+            <input type="number" id="totalClasses" min="1" placeholder="Total Classes Conducted">
+            <input type="number" id="attendedClasses" min="0" placeholder="Classes Attended">
+            <input type="number" id="targetAttendance" min="0" max="100" placeholder="Target Attendance (%)">
+            <button onclick="calculate()">Calculate</button>
+            <h3 id="result"></h3>
+        </div>
+
+        <script>
+            function calculate() {
+                let totalClasses = document.getElementById("totalClasses").value;
+                let attendedClasses = document.getElementById("attendedClasses").value;
+                let targetAttendance = document.getElementById("targetAttendance").value;
+                 if (attendedClasses > totalClasses) {
+        showMessage("❌ Attended classes cannot be greater than total classes.");
+        return;
+    }
+
+                if (totalClasses === "" && attendedClasses !== "" && targetAttendance !== "") {
+                } else if (totalClasses && !attendedClasses && targetAttendance) {
+                    findAttendedClasses();
+                } else if (totalClasses && attendedClasses && targetAttendance) {
+                    calculateAttendance();
+                } else {
+                    showMessage("❌ Please enter valid values.");
+                }
+            }
+            
+            
+            function calculateAttendance() {
+                let totalClasses = parseInt(document.getElementById("totalClasses").value);
+                let attendedClasses = parseInt(document.getElementById("attendedClasses").value);
+                let targetAttendance = parseFloat(document.getElementById("targetAttendance").value);
+                
+                let currentAttendance = (attendedClasses / totalClasses) * 100;
+                
+                if (currentAttendance >= targetAttendance) {
+                    let maxBunk = Math.floor((attendedClasses - (targetAttendance / 100) * totalClasses) / (targetAttendance / 100));
+                    showMessage(`✅ You can bunk for <b>${maxBunk} </b> more days.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
+                } else {
+                    let requiredClasses = Math.ceil(((targetAttendance / 100) * totalClasses - attendedClasses) / (1 - targetAttendance / 100));
+                    showMessage(`⚠️ You need to attend <b>${requiredClasses} </b> more classes to reach <b>${targetAttendance}%</b> attendance.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
+                }
+            }
+            
+            function findAttendedClasses() {
+                let totalClasses = parseInt(document.getElementById("totalClasses").value);
+                let attendancePercent = parseFloat(document.getElementById("targetAttendance").value);
+                
+                let attendedClasses = Math.floor((attendancePercent / 100) * totalClasses);
+                showMessage(`📌 Attended Classes: <b>${attendedClasses} </b>`);
+            }
+            
+            function findTotalClasses() {
+                let attendedClasses = parseInt(document.getElementById("attendedClasses").value);
+                let attendancePercent = parseFloat(document.getElementById("targetAttendance").value);
+                
+                let totalClasses = Math.ceil(attendedClasses / (attendancePercent / 100));
+                showMessage(`📌 Total Classes Required: <b> ${totalClasses}</b>`);
+            }
+
+            function showMessage(message) {
+                let resultBox = document.getElementById("result");
+                resultBox.innerHTML = message;
+                resultBox.classList.add("show");
+            }
+        </script>
+    </body>
+</html>
