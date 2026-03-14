@@ -44,7 +44,7 @@
                 
                 if (currentAttendance >= targetAttendance) {
                     let maxBunk = Math.floor((attendedClasses - (targetAttendance / 100) * totalClasses) / (targetAttendance / 100));
-                    showMessage(`✅ You can bunk for <b>${maxBunk} </b> more days.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
+                    showMessage(`✅ You can bunk for <b>${maxBunk} </b> more classes.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
                 } else {
                     let requiredClasses = Math.ceil(((targetAttendance / 100) * totalClasses - attendedClasses) / (1 - targetAttendance / 100));
                     showMessage(`⚠️ You need to attend <b>${requiredClasses} </b> more classes to reach <b>${targetAttendance}%</b> attendance.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
