@@ -1,77 +1,310 @@
 <!DOCTYPE html>
-<html lang="eng">
-    <head>
-        <link rel="stylesheet" href="style.css">
-        <title>Attendence Calculator</title>
-    </head>
-    <body>
-        <div class="container">
-            <h2>Advance Attendance Calculator</h2>
-            <input type="number" id="totalClasses" min="1" placeholder="Total Classes Conducted">
-            <input type="number" id="attendedClasses" min="0" placeholder="Classes Attended">
-            <input type="number" id="targetAttendance" min="0" max="100" placeholder="Target Attendance (%)">
-            <button onclick="calculate()">Calculate</button>
-            <h3 id="result"></h3>
-        </div>
+<!-- saved from url=(0070)file:///C:/Users/panch/Desktop/html%20program/attendececalculator.html -->
+<html lang="eng"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Attendance Calculator</title>
+    <style>
+        /* Import Cool Font */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
 
-        <script>
-            function calculate() {
-                let totalClasses = document.getElementById("totalClasses").value;
-                let attendedClasses = document.getElementById("attendedClasses").value;
-                let targetAttendance = document.getElementById("targetAttendance").value;
-                 if (attendedClasses > totalClasses) {
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #1a1a2e, #0f3460);
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            width: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0px 5px 15px rgba(0, 255, 255, 0.2);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #00f2ff;
+            text-shadow: 0 0 8px #00f2ff;
+        }
+
+        /* Neon Inputs */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: 0.3s ease-in-out;
+            text-align: center;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        input:focus {
+            border: 2px solid #00ffcc;
+            box-shadow: 0px 0px 12px #00ffcc;
+        }
+
+        /* Cyberpunk Styled Button */
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s ease-in-out;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px #ff416c;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 0px 15px #ff416c;
+        }
+
+        /* Stylish Result Box */
+        #result {
+            margin-top: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: 0.5s ease-in-out;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-shadow: 0px 0px 8px #00f2ff;
+        }
+
+        #result.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🚀 Attendance Calculator</h2>
+        <input type="number" id="totalClasses" min="1" placeholder="Total Classes Conducted">
+        <input type="number" id="attendedClasses" min="0" placeholder="Classes Attended">
+        <input type="number" id="targetAttendance" min="0" max="100" placeholder="Target Attendance (%)">
+        <button onclick="calculate()">Calculate</button>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+function calculate() {
+
+    let totalClasses = document.getElementById("totalClasses").value;
+    let attendedClasses = document.getElementById("attendedClasses").value;
+    let targetAttendance = document.getElementById("targetAttendance").value;
+
+    // Check empty fields
+    if (!totalClasses && !attendedClasses && !targetAttendance) {
+        showMessage("❌ Please enter valid values.");
+        return;
+    }
+
+    // Target attendance required
+    if (!targetAttendance) {
+        showMessage("❌ Please enter target attendance.");
+        return;
+    }
+
+    // Attended classes cannot be greater than total classes
+    if (
+        totalClasses &&
+        attendedClasses &&
+        Number(attendedClasses) > Number(totalClasses)
+    ) {
         showMessage("❌ Attended classes cannot be greater than total classes.");
         return;
     }
 
-                if (totalClasses === "" && attendedClasses !== "" && targetAttendance !== "") {
-                } else if (totalClasses && !attendedClasses && targetAttendance) {
-                    findAttendedClasses();
-                } else if (totalClasses && attendedClasses && targetAttendance) {
-                    calculateAttendance();
-                } else {
-                    showMessage("❌ Please enter valid values.");
-                }
-            }
-            
-            
-            function calculateAttendance() {
-                let totalClasses = parseInt(document.getElementById("totalClasses").value);
-                let attendedClasses = parseInt(document.getElementById("attendedClasses").value);
-                let targetAttendance = parseFloat(document.getElementById("targetAttendance").value);
-                
-                let currentAttendance = (attendedClasses / totalClasses) * 100;
-                
-                if (currentAttendance >= targetAttendance) {
-                    let maxBunk = Math.floor((attendedClasses - (targetAttendance / 100) * totalClasses) / (targetAttendance / 100));
-                    showMessage(`✅ You can bunk for <b>${maxBunk} </b> more classes.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
-                } else {
-                    let requiredClasses = Math.ceil(((targetAttendance / 100) * totalClasses - attendedClasses) / (1 - targetAttendance / 100));
-                    showMessage(`⚠️ You need to attend <b>${requiredClasses} </b> more classes to reach <b>${targetAttendance}%</b> attendance.<br> 📊 Current Attendance: ${attendedClasses}/${totalClasses} → <b>${currentAttendance.toFixed(2)}%</b>`);
-                }
-            }
-            
-            function findAttendedClasses() {
-                let totalClasses = parseInt(document.getElementById("totalClasses").value);
-                let attendancePercent = parseFloat(document.getElementById("targetAttendance").value);
-                
-                let attendedClasses = Math.floor((attendancePercent / 100) * totalClasses);
-                showMessage(`📌 Attended Classes: <b>${attendedClasses} </b>`);
-            }
-            
-            function findTotalClasses() {
-                let attendedClasses = parseInt(document.getElementById("attendedClasses").value);
-                let attendancePercent = parseFloat(document.getElementById("targetAttendance").value);
-                
-                let totalClasses = Math.ceil(attendedClasses / (attendancePercent / 100));
-                showMessage(`📌 Total Classes Required: <b> ${totalClasses}</b>`);
-            }
+    // Case 1: Total + Attended + Target
+    if (totalClasses && attendedClasses && targetAttendance) {
+        calculateAttendance();
+    }
 
-            function showMessage(message) {
-                let resultBox = document.getElementById("result");
-                resultBox.innerHTML = message;
-                resultBox.classList.add("show");
-            }
-        </script>
-    </body>
-</html>
+    // Case 2: Total + Target
+    else if (totalClasses && !attendedClasses && targetAttendance) {
+        findAttendedClasses();
+    }
+
+    // Case 3: Attended + Target
+    else if (!totalClasses && attendedClasses && targetAttendance) {
+        findTotalClasses();
+    }
+
+    else {
+        showMessage("❌ Please enter valid values.");
+    }
+}
+
+
+// Calculate current attendance
+// And find bunk / required classes
+function calculateAttendance() {
+
+    let totalClasses =
+        parseInt(document.getElementById("totalClasses").value);
+
+    let attendedClasses =
+        parseInt(document.getElementById("attendedClasses").value);
+
+    let targetAttendance =
+        parseFloat(document.getElementById("targetAttendance").value);
+
+
+    // Validate target attendance
+    if (targetAttendance <= 0 || targetAttendance > 100) {
+        showMessage("❌ Target attendance must be between 1% and 100%.");
+        return;
+    }
+
+
+    let currentAttendance =
+        (attendedClasses / totalClasses) * 100;
+
+
+    // Current attendance >= target
+    if (currentAttendance >= targetAttendance) {
+
+        let maxBunk = Math.floor(
+            (
+                attendedClasses -
+                (targetAttendance / 100) * totalClasses
+            ) /
+            (targetAttendance / 100)
+        );
+
+        showMessage(
+            `✅ You can bunk <b>${maxBunk}</b> more classes.<br>
+             📊 Current Attendance:
+             ${attendedClasses}/${totalClasses}
+             → <b>${currentAttendance.toFixed(2)}%</b>`
+        );
+    }
+
+    // Current attendance < target
+    else {
+
+        let requiredClasses = Math.ceil(
+            (
+                (targetAttendance / 100) * totalClasses -
+                attendedClasses
+            ) /
+            (1 - targetAttendance / 100)
+        );
+
+        showMessage(
+            `⚠️ You need to attend <b>${requiredClasses}</b> more classes
+             to reach <b>${targetAttendance}%</b> attendance.<br>
+             📊 Current Attendance:
+             ${attendedClasses}/${totalClasses}
+             → <b>${currentAttendance.toFixed(2)}%</b>`
+        );
+    }
+}
+
+
+// Find attended classes from total classes + target %
+function findAttendedClasses() {
+
+    let totalClasses =
+        parseInt(document.getElementById("totalClasses").value);
+
+    let attendancePercent =
+        parseFloat(document.getElementById("targetAttendance").value);
+
+
+    if (attendancePercent <= 0 || attendancePercent > 100) {
+        showMessage("❌ Target attendance must be between 1% and 100%.");
+        return;
+    }
+
+
+    // CEIL is used so target attendance is actually achieved
+    let attendedClasses = Math.ceil(
+        (attendancePercent / 100) * totalClasses
+    );
+
+
+    showMessage(
+        `📌 You need to attend <b>${attendedClasses}</b> classes
+         out of <b>${totalClasses}</b> to achieve
+         <b>${attendancePercent}%</b> attendance.`
+    );
+}
+
+
+// Find total classes from attended classes + target %
+function findTotalClasses() {
+
+    let attendedClasses =
+        parseInt(document.getElementById("attendedClasses").value);
+
+    let attendancePercent =
+        parseFloat(document.getElementById("targetAttendance").value);
+
+
+    if (attendancePercent <= 0 || attendancePercent > 100) {
+        showMessage("❌ Target attendance must be between 1% and 100%.");
+        return;
+    }
+
+
+    let totalClasses = Math.ceil(
+        attendedClasses / (attendancePercent / 100)
+    );
+
+
+    showMessage(
+        `📌 Total Classes Required:
+         <b>${totalClasses}</b><br>
+         📊 Attended Classes:
+         <b>${attendedClasses}</b><br>
+         🎯 Target Attendance:
+         <b>${attendancePercent}%</b>`
+    );
+}
+
+
+// Display result
+function showMessage(message) {
+
+    let resultBox = document.getElementById("result");
+
+    resultBox.innerHTML = message;
+
+    resultBox.classList.add("show");
+}
+</script>
+
+</body></html>
